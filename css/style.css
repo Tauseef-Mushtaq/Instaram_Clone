@@ -1,0 +1,428 @@
+/* ============================================================
+   Instagram Profile UI Clone — shared stylesheet
+   Screens: profile.html (index) · create-post.html · explore.html
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --text: #262626;
+  --text-muted: #8e8e8e;
+  --border: #efefef;
+  --accent-blue: #3897f0;
+  --accent-red: #ed4956;
+  --grad-1: linear-gradient(135deg, #f6a97a 0%, #f0619a 100%);
+  --grad-2: linear-gradient(135deg, #f0619a 0%, #c471ed 100%);
+  --grad-3: linear-gradient(135deg, #c471ed 0%, #7b6ef6 100%);
+  --grad-4: linear-gradient(135deg, #f7cf7a 0%, #f0619a 100%);
+  --grad-5: linear-gradient(135deg, #f0619a 0%, #f6a97a 100%);
+  --grad-6: linear-gradient(135deg, #d68af0 0%, #f0619a 100%);
+
+  --tile-gap: 3px;
+  --phone-width: 400px;
+
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: #fafafa;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* ---------- App shell ---------- */
+.app {
+  width: 100%;
+  max-width: var(--phone-width);
+  background: var(--bg);
+  min-height: 780px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.app__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ---------- Reusable icon button ---------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  width: 24px;
+  height: 24px;
+}
+
+.icon-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Top bar (shared) ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar__title {
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.top-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- Avatars ---------- */
+.avatar {
+  border-radius: 50%;
+  background: var(--grad-2);
+  display: block;
+  flex-shrink: 0;
+}
+
+.avatar--sm { width: 32px; height: 32px; }
+.avatar--md { width: 40px; height: 40px; }
+.avatar--lg { width: 86px; height: 86px; padding: 3px; }
+
+.avatar--ring {
+  background: var(--grad-4);
+  padding: 2px;
+}
+
+.avatar--ring img,
+.avatar--ring .avatar__inner {
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Bottom navigation (shared) ---------- */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 12px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.bottom-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: var(--text);
+  position: relative;
+}
+
+.bottom-nav__link svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bottom-nav__link--active svg {
+  stroke-width: 2.4;
+}
+
+.bottom-nav__badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
+}
+
+/* ==================================================
+   SCREEN 1 — Profile
+   ================================================== */
+.profile-header {
+  display: flex;
+  gap: 24px;
+  padding: 18px 16px 12px;
+  align-items: center;
+}
+
+.profile-stats {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat__value {
+  width: 34px;
+  height: 12px;
+  border-radius: 4px;
+  background: #dbdbdb;
+}
+
+.stat__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.profile-bio {
+  padding: 4px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-line {
+  height: 10px;
+  border-radius: 4px;
+  background: #efefef;
+}
+
+.bio-line--w1 { width: 55%; }
+.bio-line--w2 { width: 75%; }
+.bio-line--w3 { width: 40%; }
+
+.profile-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.btn {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #efefef;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Story highlights */
+.highlights {
+  display: flex;
+  gap: 18px;
+  padding: 4px 16px 18px;
+  overflow-x: auto;
+}
+
+.highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.highlight__circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.highlight__circle--filled {
+  background: var(--grad-3);
+  border: none;
+}
+
+.highlight__label {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Content tabs */
+.profile-tabs {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+.profile-tabs__item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  color: var(--text-muted);
+}
+
+.profile-tabs__item--active {
+  color: var(--text);
+  border-top: 1px solid var(--text);
+  margin-top: -1px;
+}
+
+.profile-tabs__item svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Photo grid — CSS Grid, 3 columns */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--tile-gap);
+}
+
+.photo-grid__tile {
+  aspect-ratio: 1 / 1;
+  background: var(--grad-1);
+}
+
+.photo-grid__tile:nth-child(2) { background: var(--grad-2); }
+.photo-grid__tile:nth-child(3) { background: var(--grad-3); }
+.photo-grid__tile:nth-child(4) { background: var(--grad-4); }
+.photo-grid__tile:nth-child(5) { background: var(--grad-5); }
+.photo-grid__tile:nth-child(6) { background: var(--grad-6); }
+
+/* ==================================================
+   SCREEN 2 — Create / Edit Post
+   ================================================== */
+.story-row {
+  display: flex;
+  gap: 14px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-row .avatar--ring {
+  width: 46px;
+  height: 46px;
+}
+
+.post-preview {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background: var(--grad-2);
+}
+
+.post-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.post-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.post-toolbar__left .icon-btn:first-child {
+  color: var(--accent-red);
+}
+
+.post-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 16px;
+}
+
+.post-caption .bio-line {
+  flex: 1;
+}
+
+/* ==================================================
+   SCREEN 3 — Explore
+   ================================================== */
+.search-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #efefef;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.search-bar svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Explore mosaic grid: CSS Grid with mixed spans */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 110px;
+  gap: var(--tile-gap);
+}
+
+.explore-grid__tile {
+  background: var(--grad-1);
+}
+
+.explore-grid__tile--wide {
+  grid-column: span 2;
+}
+
+.explore-grid__tile--tall {
+  grid-row: span 2;
+}
+
+.explore-grid__tile:nth-child(1) { background: var(--grad-4); grid-row: span 2; }
+.explore-grid__tile:nth-child(2) { background: var(--grad-2); grid-column: span 2; }
+.explore-grid__tile:nth-child(3) { background: var(--grad-3); }
+.explore-grid__tile:nth-child(4) { background: var(--grad-5); }
+.explore-grid__tile:nth-child(5) { background: var(--grad-6); grid-row: span 2; }
+.explore-grid__tile:nth-child(6) { background: var(--grad-1); grid-column: span 2; }
+.explore-grid__tile:nth-child(7) { background: var(--grad-2); }
+.explore-grid__tile:nth-child(8) { background: var(--grad-4); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  body { padding: 0; }
+  .app { border-radius: 0; border: none; min-height: 100vh; }
+}
